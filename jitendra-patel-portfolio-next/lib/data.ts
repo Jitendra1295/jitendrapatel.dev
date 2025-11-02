@@ -24,15 +24,6 @@ export const skills = {
 
 export const projects = [
   {
-    name: "E-commerce Platform",
-    description:
-      "A full-featured e-commerce application with product listings, shopping cart, user authentication, and payment gateway integration.",
-    techStack: ["Next.js", "React", "Node.js", "Express", "MongoDB", "Stripe"],
-    liveLink: "#",
-    githubLink: "https://github.com/jitendra-patel/ecommerce-platform",
-    image: "/placeholder.svg?height=400&width=600&text=E-commerce+Platform",
-  },
-  {
     name: "Real-time Chat Application",
     description:
       "A real-time chat application supporting private and group messaging, with user presence indicators and message history.",
@@ -42,12 +33,12 @@ export const projects = [
     image: "./chat-app-image.png",
   },
   {
-    name: "Task Management Dashboard",
+    name: "File Explorer",
     description:
-      "An intuitive dashboard for managing tasks, projects, and team collaboration, featuring drag-and-drop functionality and progress tracking.",
-    techStack: ["Next.js", "TypeScript", "React Query", "Node.js", "PostgreSQL"],
-    liveLink: "#",
-    githubLink: "https://github.com/jitendra-patel/task-dashboard",
+      "File Explorer Lime is a clean, web-based file manager built with React and Vite. It lets users easily browse folders, view files, and navigate directories through a simple, responsive, and lime-themed interface",
+    techStack: ["React.js", "Vite", "JavaScript( ES6+)", "HTML5", "CSS3", "vercel for deployment"],
+    liveLink: "https://file-explorer-lime.vercel.app/",
+    githubLink: "https://file-explorer-lime.vercel.app/",
     image: "/placeholder.svg?height=400&width=600&text=Task+Dashboard",
   },
   {
@@ -114,16 +105,16 @@ export const education = [
 ]
 
 export const certifications = [
-  {
-    name: "AWS Certified Developer – Associate",
-    issuer: "Amazon Web Services",
-    year: "2023",
-  },
-  {
-    name: "MongoDB Certified Developer",
-    issuer: "MongoDB University",
-    year: "2022",
-  },
+  // {
+  //   name: "AWS Certified Developer – Associate",
+  //   issuer: "Amazon Web Services",
+  //   year: "2023",
+  // },
+  // {
+  //   name: "MongoDB Certified Developer",
+  //   issuer: "MongoDB University",
+  //   year: "2022",
+  // },
 ]
 
 export const testimonials = [
