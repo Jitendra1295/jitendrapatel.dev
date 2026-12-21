@@ -46,6 +46,22 @@ export const projects: Project[] = [
     liveLink: "", githubLink: "", image: "", appLink: "/studio",
   },
   {
+    name: "StreamLab",
+    category: "Node.js streaming and file management",
+    description: "A local learning dashboard for live Node.js memory metrics, streamed uploads up to 1 GiB and HTTP byte-range video playback.",
+    techStack: ["Node.js", "React", "Vite", "HTTP streaming", "JSON"],
+    highlights: ["Visualized RSS, V8 heap, external memory and array buffers with a buffer allocation and release lab.", "Added upload progress and cancellation, searchable file metadata, downloads and video controls.", "Implemented byte-range playback with 206 Partial Content and 416 Range Not Satisfiable responses.", "Persisted file metadata locally as JSON. Playback depends on browser codec support."],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/stream-lab", image: "",
+  },
+  {
+    name: "Mini Sherlocq MCP",
+    category: "AI assistant and MCP integration",
+    description: "A three-service learning app connecting a React dashboard, an Express API and an MCP server. It exposes tools for checking app health and asking AI questions through OpenRouter.",
+    techStack: ["MCP", "React", "Vite", "Express.js", "OpenRouter"],
+    highlights: ["Exposed check_app_health and ask_question through MCP, with local stdio and HTTP transports.", "Centralized response guidance for clear Markdown, factual answers, error handling and source attribution.", "Connected the dashboard and MCP tools to the App API."],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/mcp", image: "",
+  },
+  {
     name: "FoodFlow",
     category: "Event-driven food delivery",
     description: "A food delivery MVP connecting customers, restaurants and delivery partners through a React frontend and four Node.js services.",

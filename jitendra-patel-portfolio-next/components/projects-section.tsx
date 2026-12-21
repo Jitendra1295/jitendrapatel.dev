@@ -1,8 +1,8 @@
-import { CookingPot, PenTool, MessageSquare, FileText, ArrowUpRight, Github } from "lucide-react"
+import { CookingPot, PenTool, MessageSquare, FileText, Video, Workflow, ArrowUpRight, Github } from "lucide-react"
 import { projects } from "@/lib/data"
 
-const icons = [FileText, CookingPot, PenTool, MessageSquare]
-const labels = ["Brief workspace", "Order dashboard", "Shared canvas", "Chat workspace"]
+const icons = [FileText, Video, Workflow, CookingPot, PenTool, MessageSquare]
+const labels = ["Brief workspace", "Streaming dashboard", "MCP workspace", "Order dashboard", "Shared canvas", "Chat workspace"]
 
 function ProjectPreview({ index }: { index: number }) {
   const Icon = icons[index] || MessageSquare
@@ -12,7 +12,7 @@ function ProjectPreview({ index }: { index: number }) {
       <div className="case-screen">
         <div className="case-icon"><Icon size={28} strokeWidth={1.5} /></div>
         <div className="case-graphic">
-          {index === 1 ? <div className="case-bars">{[40, 65, 48, 82, 58, 92, 70, 88].map((h, i) => <i key={i} style={{ height: h + "%" }} />)}</div>
+          {index === 1 || index === 3 ? <div className="case-bars">{[40, 65, 48, 82, 58, 92, 70, 88].map((h, i) => <i key={i} style={{ height: h + "%" }} />)}</div>
           : <><i /><i /><i /></>}
         </div>
       </div>
