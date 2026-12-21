@@ -1,0 +1,90 @@
+{
+  "planHash": "c19d73090689c47c6abd7b118a614f004a6d9546a0b84e8794a45dbcd6627ef4",
+  "phase": "baseline",
+  "recordedAtUtc": "2026-12-21T11:09:44.0495994Z",
+  "retryCount": 0,
+  "resetBaseline": false,
+  "complete": true,
+  "result": {
+    "setupSucceeded": true,
+    "setupDurationMs": 0,
+    "setupFailureOutput": null,
+    "assertions": [
+      {
+        "name": "tests-pass",
+        "kind": "process",
+        "verificationMethod": "test-results",
+        "passed": true,
+        "timedOut": false,
+        "skipped": false,
+        "skippedReason": null,
+        "exitCode": 0,
+        "outputSample": "\u2714 portfolio home route responds successfully (591.0941ms)\r\n\u2714 studio route responds successfully (4407.8504ms)\r\n\u2714 assistant API rejects an empty question (1306.0129ms)\r\n\u2714 brief API rejects an invalid idea (1103.5971ms)\r\n\u2139 tests 4\r\n\u2139 suites 0\r\n\u2139 pass 4\r\n\u2139 fail 0\r\n\u2139 cancelled 0\r\n\u2139 skipped 0\r\n\u2139 todo 0\r\n\u2139 duration_ms 7586.7639\r\n",
+        "durationMs": 8119,
+        "testResults": {
+          "testFramework": "unknown",
+          "runnerDetectedFrom": "none",
+          "testsTotal": 0,
+          "testsPassed": 0,
+          "testsFailed": 0,
+          "testsSkipped": 0,
+          "parseFailed": true
+        }
+      }
+    ],
+    "executions": [
+      {
+        "source": "devServer",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "node_modules/next/dist/bin/next",
+          "dev",
+          "--hostname",
+          "127.0.0.1",
+          "--port",
+          "3000"
+        ],
+        "cwd": "C:\\Users\\patel\\Documents\\Codex\\2026-12-21\\https-github-com-jitendra1295-jitendrapatel-dev\\work\\portfolio\\jitendra-patel-portfolio-next",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.11.1",
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 19336,
+          "Completed": true,
+          "ProcessesObserved": 7,
+          "ProcessesTerminated": 3,
+          "Failure": null
+        }
+      },
+      {
+        "source": "tests-pass",
+        "resolvedExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "args": [
+          "--test",
+          ".tsupgrader/runtime-validation/test-scripts/api-smoke.test.mjs"
+        ],
+        "cwd": "C:\\Users\\patel\\Documents\\Codex\\2026-12-21\\https-github-com-jitendra1295-jitendrapatel-dev\\work\\portfolio\\jitendra-patel-portfolio-next",
+        "env": {},
+        "prependPath": [],
+        "platform": "win32",
+        "nodeExecutable": "C:\\Program Files\\nodejs\\node.EXE",
+        "nodeVersion": "v24.11.1",
+        "packageManager": null,
+        "packageManagerExecutable": null,
+        "packageManagerVersion": null,
+        "cleanup": {
+          "RootProcessId": 1804,
+          "Completed": true,
+          "ProcessesObserved": 3,
+          "ProcessesTerminated": 0,
+          "Failure": null
+        }
+      }
+    ]
+  }
+}
