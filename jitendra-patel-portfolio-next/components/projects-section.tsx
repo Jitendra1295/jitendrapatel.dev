@@ -1,81 +1,49 @@
+import { CookingPot, PenTool, MessageSquare, FileText, ArrowUpRight, Github } from "lucide-react"
 import { projects } from "@/lib/data"
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import Image from "next/image"
-import NextLink from "next/link"
-import { Github, ExternalLinkIcon } from "lucide-react"
 
-export default function ProjectsSection() {
-  return (
-    <section id="projects" className="w-full py-16 md:py-28 lg:py-36 bg-muted">
-      <div className="container px-4 md:px-6">
-        <div className="flex flex-col items-center justify-center space-y-5 text-center">
-          <div className="space-y-2">
-            <h2 className="text-4xl font-bold tracking-tight sm:text-5xl md:text-6xl text-foreground">My Projects</h2>
-            <p className="max-w-[900px] text-lg md:text-xl text-muted-foreground leading-relaxed">
-              Showcasing a selection of my recent work and contributions.
-            </p>
-          </div>
-        </div>
-        <div className="mx-auto grid max-w-6xl items-start gap-8 py-12 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-3">
-          {projects.map((project, index) => (
-            <Card
-              key={index}
-              className="flex flex-col h-full shadow-lg hover:shadow-xl transition-shadow duration-300 transform hover:-translate-y-1 rounded-xl overflow-hidden"
-            >
-              <CardHeader className="p-0">
-                <Image
-                  src={project.image || "/placeholder.svg"}
-                  width={600}
-                  height={400}
-                  alt={`Preview of ${project.name}`}
-                  className="rounded-t-xl object-fill aspect-video"
-                />
-              </CardHeader>
-              <CardContent className="flex-grow p-6 space-y-3">
-                <CardTitle className="text-2xl font-semibold text-foreground">{project.name}</CardTitle>
-                <CardDescription className="text-muted-foreground text-base">{project.description}</CardDescription>
-                <div className="flex flex-wrap gap-2 pt-2">
-                  {project.techStack.map((tech, techIndex) => (
-                    <Badge
-                      key={techIndex}
-                      variant="outline"
-                      className="px-3 py-1 text-sm bg-secondary text-secondary-foreground rounded-full"
-                    >
-                      {tech}
-                    </Badge>
-                  ))}
-                </div>
-              </CardContent>
-              <CardFooter className="flex gap-3 p-6 pt-0">
-                {project.liveLink && (
-                  <NextLink href={project.liveLink} target="_blank" rel="noopener noreferrer" passHref>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex items-center gap-2 border-primary text-primary hover:bg-primary/10 bg-transparent rounded-lg"
-                    >
-                      <ExternalLinkIcon className="h-4 w-4" /> Live Demo
-                    </Button>
-                  </NextLink>
-                )}
-                {project.githubLink && (
-                  <NextLink href={project.githubLink} target="_blank" rel="noopener noreferrer" passHref>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      className="flex items-center gap-2 border-border text-foreground hover:bg-accent/10 bg-transparent rounded-lg"
-                    >
-                      <Github className="h-4 w-4" /> GitHub
-                    </Button>
-                  </NextLink>
-                )}
-              </CardFooter>
-            </Card>
-          ))}
+const icons = [FileText, CookingPot, PenTool, MessageSquare]
+const labels = ["Brief workspace", "Order dashboard", "Shared canvas", "Chat workspace"]
+
+function ProjectPreview({ index }: { index: number }) {
+  const Icon = icons[index] || MessageSquare
+  return <div className={`case-art case-art-${index}`} aria-hidden="true">
+    <div className="case-window">
+      <div className="case-bar"><span><i /><i /><i /></span><b>{labels[index]}</b></div>
+      <div className="case-screen">
+        <div className="case-icon"><Icon size={28} strokeWidth={1.5} /></div>
+        <div className="case-graphic">
+          {index === 1 ? <div className="case-bars">{[40, 65, 48, 82, 58, 92, 70, 88].map((h, i) => <i key={i} style={{ height: h + "%" }} />)}</div>
+          : <><i /><i /><i /></>}
         </div>
       </div>
-    </section>
-  )
+    </div>
+  </div>
+}
+
+export default function ProjectsSection() {
+  return <section id="projects" className="section work-section">
+    <div className="shell">
+      <div className="section-heading">
+        <div><div className="eyebrow section-kicker">01 / Selected work</div><h2>Projects</h2></div>
+        <p>Explore an interactive AI planning tool and selected public repositories.</p>
+      </div>
+      <div className="project-grid case-grid">
+        {projects.map((project, index) => <article className="project-card" key={project.name}>
+          <ProjectPreview index={index} />
+          <div className="project-body">
+            <div className="eyebrow case-category">{project.category}</div>
+            <h3>{project.name}</h3>
+            <p>{project.description}</p>
+            <div className="tags">{project.techStack.map(tech => <span key={tech}>{tech}</span>)}</div>
+            {project.appLink && <a className="case-source" href={project.appLink}>Launch studio <ArrowUpRight size={15} /></a>}
+            {project.githubLink && <a className="case-source" href={project.githubLink} target="_blank" rel="noreferrer"><Github size={15} /> GitHub <ArrowUpRight size={14} /></a>}
+            <details className="case-details">
+              <summary>Project details <ArrowUpRight size={15} /></summary>
+              <ul>{project.highlights.map(point => <li key={point}>{point}</li>)}</ul>
+            </details>
+          </div>
+        </article>)}
+      </div>
+    </div>
+  </section>
 }

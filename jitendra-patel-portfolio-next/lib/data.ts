@@ -1,151 +1,127 @@
-import { Github, Linkedin, Mail, Gitlab } from "lucide-react"
+import { Github, Linkedin, Mail } from "lucide-react"
 
 export const personalInfo = {
   name: "Jitendra Patel",
-  tagline: "Full Stack Software Developer | React, Node.js, Next.js",
-  bio: "As a passionate Full Stack Software Developer, I thrive on building robust and scalable web applications from concept to deployment. With a strong foundation in both front-end and back-end technologies, I specialize in creating intuitive user experiences and efficient server-side logic. My expertise spans modern JavaScript frameworks, database management, and version control systems, enabling me to deliver high-quality solutions that meet complex business needs. I am committed to continuous learning and leveraging cutting-edge technologies to solve real-world problems.",
-  photo: "./profileImage.png", // Updated placeholder with text
-  resumeLink: "./JitendraResume.pdf", // Replace with actual resume link
+  tagline: "Senior Full-Stack Engineer",
+  bio: "Senior Full-Stack Engineer with 7 years of experience building web applications using the MERN stack, Next.js and TypeScript.",
+  photo: "/profileImage.png",
+  resumeLink: "/Jitendra_Patel_Full_Stack_React_Node.pdf",
   contactEmail: "pateljitendra055@gmail.com",
   socialLinks: [
     { name: "GitHub", url: "https://github.com/Jitendra1295", icon: Github },
     { name: "LinkedIn", url: "https://www.linkedin.com/in/jitendra-patel-637362a5", icon: Linkedin },
-    // { name: "GitLab", url: "https://gitlab.com/jitendra-patel", icon: Gitlab },
-    { name: "Email", url: "mailto:jitendra.patel@example.com", icon: Mail },
+    { name: "Email", url: "mailto:pateljitendra055@gmail.com", icon: Mail },
   ],
 }
 
 export const skills = {
-  frontend: ["React.js", "Next.js", "TypeScript", "JavaScript", "HTML5", "CSS3", "Material ui", "Shadcn UI"],
-  backend: ["Node.js", "Express.js", "RESTful APIs", "GraphQL", "Socket.IO"],
-  databases: ["MongoDB", "PostgreSQL", "Redis"],
-  tools: ["Git", "GitHub", "GitLab", "VS Code", "Docker", "Jira", "Postman"],
+  languages: ["TypeScript", "JavaScript", "Python (basic)"],
+  frontend: ["React.js", "Next.js", "Redux Toolkit", "Vite", "Tailwind CSS", "Material UI", "HTML5", "CSS3"],
+  backend: ["Node.js", "Express.js", "NestJS", "REST APIs", "GraphQL", "Microservices"],
+  databases: ["MongoDB", "PostgreSQL", "MySQL", "DynamoDB", "Redis"],
+  aws: ["Lambda", "EC2", "S3", "API Gateway", "Cognito", "CloudWatch", "SQS"],
+  integrations: ["Generative AI", "MCP", "Stripe", "Google Maps API"],
+  tools: ["Git", "Docker", "GitHub Actions", "Jest", "Postman", "Swagger", "Agile/Scrum"],
 }
 
-export const projects = [
+type Project = {
+  name: string
+  category: string
+  description: string
+  highlights: string[]
+  techStack: string[]
+  liveLink: string
+  githubLink: string
+  image: string
+  appLink?: string
+}
+
+export const projects: Project[] = [
   {
-    name: "Real-time Chat Application",
-    description:
-      "A real-time chat application supporting private and group messaging, with user presence indicators and message history.",
-    techStack: ["React", "Node.js", "Socket.IO", "Express", "MongoDB", "Tailwind CSS"],
-    liveLink: "https://easy-talk-navy.vercel.app/login",
-    githubLink: "https://github.com/Jitendra1295/Easy-Talk",
-    image: "./chat-app-image.png",
+    name: "Project Brief Studio",
+    category: "AI-assisted product planning",
+    description: "An interactive tool that turns product ideas into structured briefs with features, milestones and a suggested technology stack.",
+    techStack: ["Next.js", "TypeScript", "Gemini API", "Zod"],
+    highlights: ["Generates structured briefs with an optional AI connection and a local guided mode.", "Supports scope selection, example ideas, and Markdown copy and download."],
+    liveLink: "", githubLink: "", image: "", appLink: "/studio",
   },
   {
-    name: "File Explorer",
-    description:
-      "File Explorer Lime is a clean, web-based file manager built with React and Vite. It lets users easily browse folders, view files, and navigate directories through a simple, responsive, and lime-themed interface",
-    techStack: ["React.js", "Vite", "JavaScript( ES6+)", "HTML5", "CSS3", "vercel for deployment"],
-    liveLink: "https://file-explorer-lime.vercel.app/",
-    githubLink: "https://file-explorer-lime.vercel.app/",
-    image: "/placeholder.svg?height=400&width=600&text=Task+Dashboard",
+    name: "FoodFlow",
+    category: "Event-driven food delivery",
+    description: "A food delivery MVP connecting customers, restaurants and delivery partners through a React frontend and four Node.js services.",
+    techStack: ["React", "Node.js", "PostgreSQL", "Kafka", "Docker"],
+    highlights: ["Used a transactional outbox and Kafka events to coordinate order readiness and delivery.", "A local benchmark delivered 1,000 orders with zero failures at concurrency 20. This is a development benchmark."],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/foodflow", image: "",
   },
   {
-    name: "Personal Blog & Portfolio",
-    description:
-      "A static site generated blog and portfolio showcasing articles and projects, optimized for SEO and performance.",
-    techStack: ["Next.js", "MDX", "Tailwind CSS"],
-    liveLink: "#",
-    githubLink: "https://github.com/jitendra-patel/personal-blog",
-    image: "/placeholder.svg?height=400&width=600&text=Personal+Blog",
+    name: "Collaborative Whiteboard",
+    category: "Real-time collaboration",
+    description: "A shared whiteboard for drawing and editing text together in real time, with rooms for collaborators.",
+    techStack: ["Next.js", "Node.js", "Socket.IO", "MongoDB"],
+    highlights: ["Synchronized drawing and text updates across room participants with Socket.IO.", "Used MongoDB to store application data."],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/Real-Time-Collaborative-Whiteboard", image: "",
+  },
+  {
+    name: "Easy-Talk",
+    category: "Real-time messaging",
+    description: "A real-time chat application for private conversations and group messaging.",
+    techStack: ["React", "Node.js", "Socket.IO", "MongoDB"],
+    highlights: ["Built real-time messaging for individual and group conversations.", "Included presence indicators and message history."],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/Easy-Talk", image: "",
   },
 ]
 
 export const experience = [
   {
-    company: "KanhaSoft",
-    role: "Sr. Software Developer",
-    duration: "Aug 2024 - Present",
+    company: "Growexx",
+    role: "Senior Software Engineer",
+    duration: "Dec 2025 – Sep 2026",
     description: [
-      "Developed and maintained scalable web applications using React, Next.js, and Node.js.",
-      "Designed and implemented RESTful APIs for various services, ensuring high performance and security.",
-      "Managed MongoDB and PostgreSQL databases, including schema design, optimization, and data migration.",
-      "Collaborated with cross-functional teams to define, design, and ship new features.",
-      // "Implemented CI/CD pipelines using GitLab CI for automated testing and deployment.",
+      "Led the design and development of a multi-tenant regulatory intelligence platform, owning architecture and end-to-end delivery.",
+      "Automated tenant onboarding, reducing provisioning time from days to under an hour.",
+      "Built an MCP server for AI clients, subscription plan and credit management tools, and Stripe payment integration.",
     ],
-    techUsed: ["React", "Next.js", "Node.js", "Express", "MongoDB", "PostgreSQL", "GitLab CI"],
+    techUsed: ["React.js", "Node.js", "MCP", "Stripe", "MongoDB"],
   },
   {
-    company: "Smarsh infoTech",
-    role: "Software Developer",
-    duration: "Jan 2023 - Aug 2024",
+    company: "Kanhasoft",
+    role: "Senior Software Engineer",
+    duration: "Aug 2024 – Nov 2025",
     description: [
-      "Assisted in the development of front-end components using React and JavaScript.",
-      "Contributed to back-end development with Node.js, focusing on API integration and data handling.",
-      "Participated in code reviews and learned best practices for software development.",
+      "Created reusable React and Next.js components in TypeScript and managed application state with Redux Toolkit.",
+      "Built Node.js microservices with AWS Lambda and DynamoDB.",
+      "Optimized REST and GraphQL endpoints, reducing response payload sizes by 15%.",
+      "Mentored engineers and interns and coordinated API changes with distributed teams.",
     ],
-    techUsed: ["React", "Node.js", "Express", "MongoDB", "Git", "GitHub"],
+    techUsed: ["React.js", "Next.js", "TypeScript", "AWS Lambda", "DynamoDB", "GraphQL"],
   },
   {
-    company: "Greycell Labs Pvt. Ltd",
+    company: "Smarsh Infotech",
+    role: "Software Engineer",
+    duration: "Jan 2023 – Aug 2024",
+    description: [
+      "Optimized database queries and REST endpoints, cutting API response times by 30%.",
+      "Refactored shared React components in a TypeScript monorepo and helped design five features.",
+    ],
+    techUsed: ["React.js", "TypeScript", "REST APIs"],
+  },
+  {
+    company: "Greycell Labs Inc",
     role: "Full Stack Developer",
-    duration: "July 2019 - jan 2023",
+    duration: "Jul 2019 – Jan 2023",
     description: [
-      "Built full - stack features using React.js and Java Spring Boot",
-      "Used MongoDB aggregation and integrated third - party APIs(Mainstreet, ServiceTitan)",
-      "Participated in code reviews and learned best practices for software development.",
-      "Participated in Scrum ceremonies including retrospectives and sprint planning"
+      "Delivered 10+ features using React and Spring Boot and wrote MongoDB aggregation pipelines.",
+      "Integrated five third-party APIs and automated asset processing with serverless functions.",
     ],
-    techUsed: ["React", "Node.js", "Java", "Express", "MongoDB", "Git", "GitHub"],
+    techUsed: ["React.js", "Spring Boot", "MongoDB", "AWS"],
   },
 ]
 
 export const education = [
-  {
-    degree: "Master of Computer Applications",
-    institution: "Gujarat University",
-    year: "2019",
-  },
-  {
-    degree: "Bachelor of Computer Applications",
-    institution: "Veer Narmad South Gujarat University",
-    year: "2015",
-  },
+  { degree: "Master of Computer Application (MCA)", institution: "Gujarat University, Ahmedabad", year: "Jul 2019" },
+  { degree: "Bachelor of Computer Application (BCA)", institution: "Veer Narmad South Gujarat University, Surat", year: "May 2015" },
 ]
 
-export const certifications = [
-  // {
-  //   name: "AWS Certified Developer – Associate",
-  //   issuer: "Amazon Web Services",
-  //   year: "2023",
-  // },
-  // {
-  //   name: "MongoDB Certified Developer",
-  //   issuer: "MongoDB University",
-  //   year: "2022",
-  // },
-]
-
-export const testimonials = [
-  {
-    quote:
-      "Jitendra is an exceptional full-stack developer. His ability to tackle complex problems and deliver high-quality code is truly impressive. He was instrumental in launching our new platform.",
-    author: "Sarah Chen",
-    title: "Project Manager at Tech Solutions Inc.",
-  },
-  {
-    quote:
-      "Working with Jitendra was a pleasure. He's not only technically proficient but also a great team player, always willing to help and share his knowledge.",
-    author: "David Lee",
-    title: "Senior Software Engineer",
-  },
-]
-
-export const blogPosts = [
-  {
-    title: "Optimizing Next.js Performance: A Deep Dive",
-    link: "#",
-    date: "July 15, 2024",
-  },
-  {
-    title: "Understanding Microservices with Node.js and Docker",
-    link: "#",
-    date: "June 20, 2024",
-  },
-  {
-    title: "State Management in React: Choosing the Right Approach",
-    link: "#",
-    date: "May 10, 2024",
-  },
-]
+export const certifications: { name: string; issuer: string; year: string }[] = []
+export const testimonials: { quote: string; author: string; title: string }[] = []
+export const blogPosts: { title: string; link: string; date: string }[] = []

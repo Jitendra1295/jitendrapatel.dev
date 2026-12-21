@@ -1,28 +1,24 @@
-import type React from "react"
 import type { Metadata } from "next"
-import { Inter } from "next/font/google"
 import "./globals.css"
+import "./cases.css"
+import "./assistant.css"
+import "./studio.css"
+import "./workspace.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import Navbar from "@/components/navbar" // Import the new Navbar component
-
-const inter = Inter({ subsets: ["latin"] })
+import Navbar from "@/components/navbar"
 
 export const metadata: Metadata = {
-  title: "Jitendra Patel - Full Stack Developer Portfolio",
-  description: "Showcasing the skills and projects of Jitendra Patel, a Full Stack Software Developer.",
-    generator: 'v0.dev'
+  title: "Jitendra Patel | Senior Full-Stack Engineer",
+  description: "The portfolio of Jitendra Patel, a full-stack developer building thoughtful web applications with React, Next.js and Node.js.",
 }
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>
-        <ThemeProvider attribute="class" defaultTheme="system" enableSystem disableTransitionOnChange>
-          <Navbar /> {/* Include the Navbar here */}
+      <body>
+        <ThemeProvider attribute="class" defaultTheme="light" enableSystem>
+          <a href="#main" className="skip-link">Skip to content</a>
+          <Navbar />
           {children}
         </ThemeProvider>
       </body>

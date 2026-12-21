@@ -1,0 +1,45 @@
+.workspace-grid { display: grid; grid-template-columns: 230px minmax(0,1fr); gap: 24px; align-items: start; }
+.workspace-sidebar { position: sticky; top: 96px; border: 1px solid var(--line); border-radius: 18px; padding: 16px; background: var(--surface); }
+.new-brief { width: 100%; margin-bottom: 22px; }
+.workspace-sidebar .eyebrow { justify-content: space-between; }
+.workspace-sidebar .eyebrow span { border: 1px solid var(--line); border-radius: 100px; padding: 2px 7px; }
+.saved-list { display: grid; gap: 5px; margin: 12px 0; max-height: 45vh; overflow-y: auto; }
+.saved-list button { display: flex; align-items: center; gap: 8px; text-align: left; border: 1px solid transparent; border-radius: 9px; padding: 10px 8px; font-size: 14px; color: var(--subtle); }
+.saved-list button svg { flex-shrink: 0; }
+.saved-list button span { overflow-wrap: anywhere; }
+.saved-list button:hover, .saved-list button.selected { background: var(--paper); border-color: var(--line); color: var(--ink); }
+.saved-list p, .workspace-local { color: var(--subtle); font-size: 12px; line-height: 1.5; }
+.workspace-local { border-top: 1px solid var(--line); padding-top: 12px; }
+.workspace-main { display: grid; gap: 18px; min-width: 0; }
+.workspace-main .studio-form .action { align-self: flex-start; }
+.workspace-main .studio-form textarea { min-height: 80px; }
+.workspace-main .studio-form label { display: grid; gap: 6px; }
+.workspace-main .studio-form > label { gap: 5px; }
+.workspace-main .studio-form > label span { display: inline; }
+.workspace-main .studio-result { min-height: 0; }
+.workspace-main .studio-result-top { flex-wrap: wrap; gap: 10px; }
+.workspace-main .brief-title { font-size: clamp(28px,3.5vw,44px); margin-bottom: 8px; }
+.workspace-main .studio-result h3 { font-size: 16px; border-top: 1px solid var(--line); padding-top: 17px; margin: 22px 0 8px; }
+.milestone-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; border-top: 1px solid var(--line); margin-top: 22px; padding-top: 17px; }
+.workspace-main .milestone-heading h3 { border: 0; padding: 0; margin: 0 0 10px; }
+.milestone-heading span { font-size: 12px; color: var(--subtle); }
+.progress-track { height: 5px; background: var(--line); border-radius: 8px; overflow: hidden; }
+.progress-track div { height: 100%; background: var(--ink); transition: width .2s; }
+.milestone-list { display: grid; margin-top: 8px; }
+.milestone-list label { display: flex; gap: 10px; align-items: center; padding: 10px 0; font-size: 15px; cursor: pointer; }
+.milestone-list input { width: 18px; height: 18px; accent-color: var(--ink); flex-shrink: 0; }
+.milestone-list .done { color: var(--subtle); text-decoration: line-through; }
+.refine-card h2 { margin: 8px 0 14px; }
+.edit-form label { margin-bottom: 4px; }
+.edit-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+.history-toggle, .revision-row, .revision-row button { display: flex; align-items: center; gap: 8px; }
+.history-toggle { font-size: 15px; font-weight: 700; }
+.revision-row { justify-content: space-between; border-top: 1px solid var(--line); margin-top: 12px; padding-top: 12px; font-size: 13px; color: var(--subtle); }
+.revision-row button { color: var(--ink); font-weight: 700; }
+.studio-alert { border: 1px solid var(--line); border-radius: 10px; padding: 12px; font-size: 14px; color: var(--ink); background: var(--surface); }
+@media (max-width: 760px) {
+  .workspace-grid { grid-template-columns: 1fr; gap: 14px; }
+  .workspace-sidebar { position: static; }
+  .saved-list { max-height: 150px; }
+  .new-brief { margin-bottom: 12px; }
+}
