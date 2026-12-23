@@ -1,0 +1,10 @@
+.fit-page { padding-block: 36px 72px; min-height: 75vh; }
+.fit-page .studio-form .action { align-self: flex-start; }
+.fit-results { display: grid; gap: 16px; margin-top: 24px; }
+.fit-results h2 { font-size: 24px; letter-spacing: -.04em; margin-bottom: 12px; }
+.fit-results p, .fit-results li { color: var(--subtle); line-height: 1.55; }
+.fit-results ul { padding-left: 20px; list-style: disc; }
+.fit-row { padding: 12px 0; border-top: 1px solid var(--line); }
+.fit-row p { margin: 4px 0; }
+.fit-row .case-source { margin: 5px 0 0; }
+.fit-page button:disabled { opacity: .55; cursor: default; }

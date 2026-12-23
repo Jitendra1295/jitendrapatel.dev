@@ -4,6 +4,7 @@ import "./cases.css"
 import "./assistant.css"
 import "./studio.css"
 import "./workspace.css"
+import "./role-fit.css"
 import { ThemeProvider } from "@/components/theme-provider"
 import Navbar from "@/components/navbar"
 

@@ -54,7 +54,7 @@ export const projects: Project[] = [
     liveLink: "", githubLink: "https://github.com/Jitendra1295/stream-lab", image: "",
   },
   {
-    name: "Mini Sherlocq MCP",
+    name: "MCP Server",
     category: "AI assistant and MCP integration",
     description: "A three-service learning app connecting a React dashboard, an Express API and an MCP server. It exposes tools for checking app health and asking AI questions through OpenRouter.",
     techStack: ["MCP", "React", "Vite", "Express.js", "OpenRouter"],
