@@ -8,3 +8,25 @@
 .fit-row p { margin: 4px 0; }
 .fit-row .case-source { margin: 5px 0 0; }
 .fit-page button:disabled { opacity: .55; cursor: default; }
+.fit-examples, .fit-export { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
+.fit-examples { margin: 4px 0 12px; }
+.fit-examples span { color: var(--subtle); font-size: 12px; }
+.fit-examples button, .fit-export button {
+  display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line);
+  border-radius: 20px; padding: 7px 12px; background: var(--paper); color: var(--ink); font-size: 13px;
+}
+.fit-examples button[aria-pressed="true"] { background: var(--ink); color: var(--surface); }
+.fit-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin: 16px 0; }
+.fit-stats div { display: flex; flex-direction: column; gap: 3px; }
+.fit-stats strong { font-size: clamp(25px, 4vw, 40px); line-height: 1; }
+.fit-stats span { font-size: 13px; color: var(--subtle); }
+.fit-quote { border-left: 3px solid var(--line); padding: 4px 0 4px 12px; color: var(--ink); font-size: 14px; line-height: 1.55; }
+.fit-export { margin: 14px 0 4px; }
+.fit-evidence { margin: 8px 0; border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; }
+.fit-evidence summary { cursor: pointer; font-size: 14px; font-weight: 600; }
+.fit-evidence p, .fit-evidence ul { margin-top: 8px; font-size: 14px; }
+.fit-page :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+@media (max-width: 480px) {
+  .fit-stats { gap: 6px; }
+  .fit-stats span { font-size: 11px; }
+}

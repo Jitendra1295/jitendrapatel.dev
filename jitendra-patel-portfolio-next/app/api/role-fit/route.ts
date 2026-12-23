@@ -12,7 +12,7 @@ export async function POST(request: Request) {
   if (process.env.GEMINI_API_KEY) {
     try {
       const raw = await generateGemini(
-        "Extract up to 12 distinct technical requirements as exact short quotes from the job description. For each, select up to 3 relevant portfolio evidence IDs. Use an empty list when evidence is missing. Use only supplied evidence IDs.",
+        "Extract up to 20 distinct technical and leadership requirements as exact short quotes from the job description. For each, select up to 3 relevant portfolio evidence entries. Return each entry's id and an exact supporting excerpt from its details or technologies. Use an empty evidence list when no excerpt supports the requirement.",
         JSON.stringify({ job: description, evidence: evidence.map(({ id, title, details, technologies }) => ({ id, title, details, technologies })) }),
         fitResponseSchema
       )
