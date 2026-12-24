@@ -28,16 +28,18 @@ export async function POST(request: Request) {
   try { question = (await request.json()).question } catch { return Response.json({ error: "Invalid request." }, { status: 400 }) }
   if (typeof question !== "string" || !question.trim() || question.length > 500)
     return Response.json({ error: "Enter a question of up to 500 characters." }, { status: 400 })
+  // Older references to the MCP project should resolve to its public name.
+  const normalizedQuestion = question.trim().replace(/\bsherlocq?\b/gi, "MCP Server")
   if (process.env.GEMINI_API_KEY) {
     try {
       const answer = await generateGemini(
         "You are Jitendra Patel's portfolio assistant. Answer briefly using only the supplied portfolio facts. If a fact is missing, say so. Do not invent links or experience.",
-        `Portfolio facts: ${JSON.stringify(context)}\nVisitor question: ${question.trim()}`
+        `Portfolio facts: ${JSON.stringify(context)}\nVisitor question: ${normalizedQuestion}`
       )
       return Response.json({ answer, mode: "ai" })
     } catch {
       // Keep the portfolio usable when Gemini is unavailable.
     }
   }
-  return Response.json({ answer: guidedAnswer(question), mode: "guided" })
+  return Response.json({ answer: guidedAnswer(normalizedQuestion), mode: "guided" })
 }
