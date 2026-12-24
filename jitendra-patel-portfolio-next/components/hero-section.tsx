@@ -26,7 +26,7 @@ export default function HeroSection() {
       </div>
       <div className="shell stack-strip">
         <span className="strip-label">Core stack</span>
-        <div className="strip-items">{["React.js", "Next.js", "TypeScript", "Node.js", "AWS"].map(item => <span key={item}>{item}</span>)}</div>
+        <div className="strip-items">{["React.js", "Next.js", "TypeScript", "Node.js", "AWS", "MCP", "AI Integration"].map(item => <span key={item}>{item}</span>)}</div>
       </div>
     </section>
   )
