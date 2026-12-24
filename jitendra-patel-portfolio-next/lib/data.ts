@@ -21,6 +21,9 @@ export const skills = {
   databases: ["MongoDB", "PostgreSQL", "MySQL", "DynamoDB", "Redis"],
   aws: ["Lambda", "EC2", "S3", "API Gateway", "Cognito", "CloudWatch", "SQS"],
   integrations: ["Generative AI", "MCP", "Stripe", "Google Maps API"],
+  "AI-assisted development": ["Codex"],
+  "AI engineering": ["Prompt Engineering", "LLM Integration", "MCP"],
+  testing: ["Playwright", "Jest", "Postman"],
   tools: ["Git", "Docker", "GitHub Actions", "Jest", "Postman", "Swagger", "Agile/Scrum"],
 }
 
@@ -37,6 +40,17 @@ type Project = {
 }
 
 export const projects: Project[] = [
+  {
+    name: "Role Fit Explorer",
+    category: "AI-assisted portfolio analysis",
+    description: "A tool that compares job descriptions with documented project and experience evidence.",
+    techStack: ["Next.js", "TypeScript", "Gemini API"],
+    highlights: [
+      "Used Codex for AI-assisted development of a Role Fit tool, reviewing changes and validating them with TypeScript checks and production builds.",
+      "Added Playwright end-to-end tests for empty input, over-limit input and role analysis results.",
+    ],
+    liveLink: "", githubLink: "https://github.com/Jitendra1295/jitendrapatel.dev", image: "", appLink: "/role-fit",
+  },
   {
     name: "Project Brief Studio",
     category: "AI-assisted product planning",

@@ -1,16 +1,11 @@
 import { education, experience, personalInfo, projects, skills } from "@/lib/data"
+import { assistantPortfolioContext, findClientProject } from "@/lib/assistant-profile"
 import { generateGemini } from "@/lib/gemini"
-
-const context = {
-  profile: { name: personalInfo.name, role: personalInfo.tagline, bio: personalInfo.bio },
-  skills, experience, education,
-  projects: projects.map(({ name, category, description, techStack, highlights, githubLink, appLink }) =>
-    ({ name, category, description, techStack, highlights, githubLink, appLink })),
-  contact: { email: personalInfo.contactEmail, links: personalInfo.socialLinks.map(({ name, url }) => ({ name, url })) },
-}
 
 function guidedAnswer(question: string) {
   const q = question.toLowerCase()
+  const client = findClientProject(question)
+  if (client) return `${client.name} is a client project. ${client.overview}\n\nJitendra’s contributions:\n${client.contributions.map(item => "- " + item).join("\n")}\n\nTechnologies: ${client.technologies.join(", ")}\nWebsite: ${client.website}`
   const project = projects.find(p => q.includes(p.name.toLowerCase()) ||
     (p.name === "Collaborative Whiteboard" && q.includes("whiteboard")) ||
     (p.name === "Easy-Talk" && q.includes("easy talk")))
@@ -28,18 +23,16 @@ export async function POST(request: Request) {
   try { question = (await request.json()).question } catch { return Response.json({ error: "Invalid request." }, { status: 400 }) }
   if (typeof question !== "string" || !question.trim() || question.length > 500)
     return Response.json({ error: "Enter a question of up to 500 characters." }, { status: 400 })
-  // Older references to the MCP project should resolve to its public name.
-  const normalizedQuestion = question.trim().replace(/\bsherlocq?\b/gi, "MCP Server")
   if (process.env.GEMINI_API_KEY) {
     try {
       const answer = await generateGemini(
-        "You are Jitendra Patel's portfolio assistant. Answer briefly using only the supplied portfolio facts. If a fact is missing, say so. Do not invent links or experience.",
-        `Portfolio facts: ${JSON.stringify(context)}\nVisitor question: ${normalizedQuestion}`
+        "You are Jitendra Patel's portfolio assistant. Answer briefly using only the supplied facts. Client projects are separate from public portfolio projects. When asked about a client, describe only the documented contributions and include its website when useful. If a fact is missing, say so. Do not invent links or experience.",
+        `Portfolio facts: ${JSON.stringify(assistantPortfolioContext)}\nVisitor question: ${question.trim()}`
       )
       return Response.json({ answer, mode: "ai" })
     } catch {
       // Keep the portfolio usable when Gemini is unavailable.
     }
   }
-  return Response.json({ answer: guidedAnswer(normalizedQuestion), mode: "guided" })
+  return Response.json({ answer: guidedAnswer(question.trim()), mode: "guided" })
 }
