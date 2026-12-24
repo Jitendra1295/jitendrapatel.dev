@@ -1,7 +1,39 @@
 import { experience, projects } from "@/lib/data"
 import { z } from "zod"
 
+// Professional projects available to Role Fit Explorer.
+const professionalProjects = [
+  {
+    title: "Sherlocq",
+    details: [
+      "Built a regulatory intelligence platform with an AI chat interface and a Python service integration.",
+      "Used React and Node.js to route questions to the service and added conversation history, PDF reports and email delivery.",
+    ],
+    technologies: ["React", "Node.js", "Express.js", "MongoDB", "Redis", "Python", "Generative AI"],
+  },
+  {
+    title: "BidClips",
+    details: [
+      "Owned delivery of a home service platform covering service requests, quoting, scheduling and job management.",
+      "Built React and Redux workflows with Spring Boot services, AWS Lambda and Google Maps integration.",
+    ],
+    technologies: ["React", "Redux", "Spring Boot", "AWS", "Google Maps API"],
+  },
+  {
+    title: "IQmax",
+    details: [
+      "Developed healthcare facility dashboards tracking real-time air quality, water safety and hygiene metrics.",
+      "Built React and Node.js features and wrote PostgreSQL queries for reporting.",
+    ],
+    technologies: ["React", "Node.js", "DynamoDB", "PostgreSQL"],
+  },
+]
+
 export const evidence = [
+  ...professionalProjects.map((p, i) => ({
+    id: "professional-" + i, title: p.title, kind: "Project",
+    details: p.details, technologies: p.technologies, link: "",
+  })),
   ...projects.map((p, i) => ({
     id: "project-" + i, title: p.name, kind: "Project",
     details: [p.description, ...p.highlights], technologies: p.techStack,
@@ -14,8 +46,10 @@ export const evidence = [
 ]
 
 export const fitSchema = z.object({
+  roleOverview: z.string().min(10).max(500),
   requirements: z.array(z.object({
     requirement: z.string().min(2).max(160),
+    importance: z.enum(["required", "preferred", "unspecified"]),
     evidence: z.array(z.object({ id: z.string(), excerpt: z.string().min(3).max(300) })).max(3),
   })).max(20),
 })
@@ -23,20 +57,22 @@ export const fitSchema = z.object({
 export const fitResponseSchema = {
   type: "object",
   properties: {
+    roleOverview: { type: "string" },
     requirements: { type: "array", items: {
       type: "object",
       properties: {
         requirement: { type: "string" },
+        importance: { type: "string", enum: ["required", "preferred", "unspecified"] },
         evidence: { type: "array", items: {
           type: "object",
           properties: { id: { type: "string" }, excerpt: { type: "string" } },
           required: ["id", "excerpt"],
         } },
       },
-      required: ["requirement", "evidence"],
+      required: ["requirement", "importance", "evidence"],
     } },
   },
-  required: ["requirements"],
+  required: ["roleOverview", "requirements"],
 }
 
 function verifiedExcerpt(item: typeof evidence[number], excerpt: string) {
@@ -56,19 +92,23 @@ export function resolveFit(raw: unknown, job: string) {
     if (!key || !job.toLowerCase().includes(key) || seen.has(key)) return false
     seen.add(key)
     return true
-  }).map(({ requirement, evidence: refs }) => {
+  }).map(({ requirement, importance, evidence: refs }) => {
     const used = new Set<string>()
     const recognized = topics.filter(topic => phraseMatch(requirement, topic.terms))
-    return {
-      requirement: requirement.trim(),
-      evidence: refs.flatMap(({ id, excerpt }) => {
+    const matches = refs.flatMap(({ id, excerpt }) => {
         const item = evidence.find(e => e.id === id)
         const quote = item ? verifiedExcerpt(item, excerpt) : ""
         if (!item || !quote || used.has(id) ||
           recognized.some(topic => !phraseMatch(quote, topic.evidenceTerms || topic.terms))) return []
         used.add(id)
         return [{ ...item, excerpt: quote }]
-      }),
+      })
+    // Recover explicit matches the model overlooked for a single known topic.
+    const direct = recognized.length === 1 ? guidedFit(requirement) : []
+    return {
+      requirement: requirement.trim(),
+      importance,
+      evidence: matches.length ? matches : direct.length === 1 ? direct[0].evidence : [],
     }
   })
 }
@@ -81,7 +121,7 @@ const topics: { terms: string[]; evidenceTerms?: string[] }[] = [
   { terms: ["GraphQL"] }, { terms: ["REST APIs", "REST API", "REST"] }, { terms: ["Redis"] },
   { terms: ["Kafka"] }, { terms: ["Docker"] }, { terms: ["MCP"] }, { terms: ["Gemini"] },
   { terms: ["Express.js", "Express"] }, { terms: ["Python"] }, { terms: ["Java"] },
-  { terms: ["Kubernetes"] }, { terms: [".NET"] }, { terms: ["C#"] }, { terms: ["Terraform"] },
+  { terms: ["Kubernetes", "K8s"] }, { terms: [".NET"] }, { terms: ["C#"] }, { terms: ["Terraform"] },
   { terms: ["system design", "architecture"], evidenceTerms: ["architecture", "design and development"] },
   { terms: ["leadership", "leading teams"], evidenceTerms: ["Led the design", "Mentored engineers"] },
   { terms: ["mentoring", "mentorship"], evidenceTerms: ["Mentored engineers", "mentoring"] },
@@ -107,9 +147,15 @@ export function guidedFit(job: string) {
       const source = [...item.details, ...item.technologies].find(text => phraseMatch(text, terms))
       return source ? [{ ...item, excerpt: source }] : []
     })
-    return [{ index: match.index, requirement: match.text, evidence: candidates.slice(0, 3) }]
+    const sentenceStart = Math.max(job.lastIndexOf(".", match.index), job.lastIndexOf("!", match.index), job.lastIndexOf("?", match.index)) + 1
+    const sentenceEndCandidates = [job.indexOf(".", match.index), job.indexOf("!", match.index), job.indexOf("?", match.index)].filter(index => index >= 0)
+    const sentenceEnd = sentenceEndCandidates.length ? Math.min(...sentenceEndCandidates) : job.length
+    const sentence = job.slice(sentenceStart, sentenceEnd).toLowerCase()
+    const importance: "required" | "preferred" | "unspecified" = /\b(preferred|desirable|bonus|optional|nice[- ]to[- ]have|plus)\b/.test(sentence)
+      ? "preferred" : /\b(required|mandatory|must[- ]have|minimum)\b/.test(sentence) ? "required" : "unspecified"
+    return [{ index: match.index, requirement: match.text, importance, evidence: candidates.slice(0, 3) }]
   }).sort((a, b) => a.index - b.index).slice(0, 20)
-    .map(({ requirement, evidence: matches }) => ({ requirement, evidence: matches }))
+    .map(({ requirement, importance, evidence: matches }) => ({ requirement, importance, evidence: matches }))
 }
 
 export type FitResult = ReturnType<typeof guidedFit>

@@ -1,11 +1,11 @@
 "use client"
 
-import { useState } from "react"
+import { useRef, useState } from "react"
 import { ArrowUpRight, Copy, Download, Sparkles } from "lucide-react"
 import type { FitResult } from "@/lib/role-fit"
-import { fitReport, fitSummary, roleExamples } from "@/lib/role-fit-report"
+import { fitAlignmentSummary, fitNarrative, fitReport, fitSummary, roleExamples } from "@/lib/role-fit-report"
 
-type Result = { matches: FitResult; mode: "ai" | "guided" }
+type Result = { matches: FitResult; mode: "ai" | "guided"; roleOverview: string }
 type Evidence = FitResult[number]["evidence"][number]
 
 export default function RoleFitExplorer() {
@@ -15,6 +15,7 @@ export default function RoleFitExplorer() {
   const [error, setError] = useState("")
   const [filter, setFilter] = useState<"all" | "matched" | "gaps">("all")
   const [exportNotice, setExportNotice] = useState("")
+  const resultsRef = useRef<HTMLDivElement>(null)
 
   async function analyze(event: React.FormEvent<HTMLFormElement>) {
     event.preventDefault()
@@ -24,6 +25,11 @@ export default function RoleFitExplorer() {
     setResult(null)
     setFilter("all")
     setExportNotice("")
+    if (job.length > 6000) {
+      setError("This description is " + job.length.toLocaleString() + " characters. Shorten it to 6,000 characters or fewer.")
+      setLoading(false)
+      return
+    }
     try {
       const response = await fetch("/api/role-fit", {
         method: "POST", headers: { "Content-Type": "application/json" },
@@ -31,6 +37,7 @@ export default function RoleFitExplorer() {
       })
       if (!response.ok) throw new Error("Analysis failed")
       setResult(await response.json())
+      requestAnimationFrame(() => resultsRef.current?.scrollIntoView({ behavior: "smooth", block: "start" }))
     } catch {
       setError("Could not analyze the description. Please try again.")
     } finally { setLoading(false) }
@@ -47,20 +54,22 @@ export default function RoleFitExplorer() {
   const experience = evidence.filter(item => item.kind === "Experience")
   const gaps = result?.matches.filter(match => !match.evidence.length) || []
   const summary = fitSummary(result?.matches || [])
+  const nonSoftwareRole = /\b(chef|cook|culinary|food service|waiter|waitress)\b/i.test(job)
+  const hasRequirements = Boolean(result?.matches.length && !nonSoftwareRole)
   const visible = (result?.matches || []).filter(match => filter === "all" ||
     (filter === "matched" ? match.evidence.length > 0 : match.evidence.length === 0))
 
   async function copyReport() {
     if (!result) return
     try {
-      await navigator.clipboard.writeText(fitReport(result.matches, result.mode))
+      await navigator.clipboard.writeText(fitReport(result.matches, result.mode, result.roleOverview))
       setExportNotice("Report copied.")
     } catch { setExportNotice("Clipboard unavailable. Download the report instead.") }
   }
 
   function downloadReport() {
     if (!result) return
-    const url = URL.createObjectURL(new Blob([fitReport(result.matches, result.mode)], { type: "text/markdown;charset=utf-8" }))
+    const url = URL.createObjectURL(new Blob([fitReport(result.matches, result.mode, result.roleOverview)], { type: "text/markdown;charset=utf-8" }))
     const link = document.createElement("a")
     link.href = url
     link.download = "role-fit-report.md"
@@ -83,18 +92,37 @@ export default function RoleFitExplorer() {
         {roleExamples.map(example => <button type="button" key={example.name} disabled={loading}
           onClick={() => { setJob(example.description); setResult(null); setError(""); setExportNotice("") }}>{example.name}</button>)}
       </div>
-      <textarea id="job-description" rows={8} minLength={20} maxLength={6000} required disabled={loading} value={job}
-        onChange={event => { setJob(event.target.value); setResult(null); setError("") }}
+      <textarea id="job-description" rows={8} minLength={20} required disabled={loading} value={job}
+        aria-describedby="job-description-count job-description-error"
+        onChange={event => {
+          const value = event.target.value
+          setJob(value)
+          setResult(null)
+          setError(value.length > 6000 ? "This description is " + value.length.toLocaleString() + " characters. Shorten it to 6,000 characters or fewer." : "")
+        }}
         placeholder="Paste the role responsibilities and technical requirements here…" />
+      <div className="fit-input-meta">
+        <span id="job-description-count">{job.length.toLocaleString()} / 6,000 characters</span>
+        {error && <span id="job-description-error" role="alert">{error}</span>}
+      </div>
       <p className="studio-note">When Gemini is configured, the description is sent to it for analysis. Avoid including personal information.</p>
-      <button className="action primary-action" disabled={loading || job.trim().length < 20}>
+      <button className="action primary-action" disabled={loading || job.trim().length < 20 || job.length > 6000}>
         <Sparkles size={17} /> {loading ? "Analyzing…" : "Analyze role fit"}
       </button>
-      {error && <p role="alert">{error}</p>}
     </form>
-    <div aria-live="polite">
+    <div ref={resultsRef} aria-live="polite" className="fit-results-anchor">
       {result && <div className="fit-results">
-        <p className="studio-note">{result.mode === "ai" ? "AI-assisted analysis" : "Direct technology matching"} · Based on published portfolio content</p>
+        <p className="studio-note">{result.mode === "ai" ? "AI-assisted analysis" : "Basic keyword matching was used"} · Based on portfolio evidence</p>
+        <section className="studio-card fit-summary">
+          <h2>Job description summary</h2>
+          <p>{result.roleOverview}</p>
+          {result.mode === "guided" && <p className="studio-note">Excerpt from the submitted description.</p>}
+          <h3>Portfolio alignment</h3>
+            {!hasRequirements ? <p>I couldn’t identify technical requirements I can compare with this portfolio. Try a software role. This isn’t a confirmed mismatch.</p> :
+            <p>{fitAlignmentSummary(result.matches)}</p>}
+          {hasRequirements && <p>{fitNarrative(result.matches)}</p>}
+        </section>
+        {hasRequirements && <>
         <section className="studio-card fit-summary">
           <h2>Evidence coverage</h2>
           <div className="fit-stats">
@@ -102,7 +130,7 @@ export default function RoleFitExplorer() {
             <div><strong>{summary.gaps}</strong><span>Evidence gaps</span></div>
             <div><strong>{summary.total}</strong><span>Identified requirements</span></div>
           </div>
-          <p className="studio-note">Counts cover identified requirements only. Extraction can omit requirements, especially in the guided fallback.</p>
+          <p className="studio-note">Counts cover identified requirements only. Extraction can omit requirements during basic keyword matching.</p>
           <div className="fit-export">
             <button type="button" onClick={copyReport}><Copy size={16} /> Copy report</button>
             <button type="button" onClick={downloadReport}><Download size={16} /> Download Markdown</button>
@@ -118,6 +146,7 @@ export default function RoleFitExplorer() {
           {visible.length ? visible.map(match =>
             <div className="fit-row" key={match.requirement}>
               <strong>{match.requirement}</strong>
+              {match.importance !== "unspecified" && <span className={"fit-importance " + match.importance}>{match.importance === "required" ? "Required" : "Nice to have"}</span>}
               {match.evidence.length ? match.evidence.map(item => <details className="fit-evidence" key={item.id}>
                 <summary>{item.title} · {item.kind}</summary>
                 <p>Supporting excerpt</p>
@@ -154,6 +183,7 @@ export default function RoleFitExplorer() {
             <p>{item.excerpt}</p>
           </div>) : <p>No evidence-based talking points available yet.</p>}
         </section>
+        </>}
       </div>}
     </div>
   </main>
